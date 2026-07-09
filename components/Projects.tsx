@@ -81,6 +81,9 @@ const projects = [
         href: "https://github.com/anjiltimsina/food-delivery-api",
         icon: Github,
       },
+      { label: "Live API Docs",
+        href: "https://food-delivery-api-y0jq.onrender.com/docs",
+        icon: ExternalLink },
     ],
   },
 ];
