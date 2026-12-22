@@ -1,186 +1,72 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 
-const traceLines = [
-  { t: "req", text: "POST /v1/pipeline/run" },
-  { t: "kv", text: "  input      : \"symptoms, lab_report.pdf\"" },
-  { t: "kv", text: "  stack      : [FastAPI, LangChain, PyTorch]" },
-  { t: "kv", text: "  route      : ocr → embed → retrieve → generate" },
-  { t: "status", text: "200 OK · 340ms" },
-  { t: "res", text: "→ production-ready response, shipped." },
+const work = [
+  { href: "#jachao", name: "Jachao", what: "Health app for Nepal, on Google Play" },
+  { href: "#blog-agent", name: "Blog Agent", what: "Researches and writes, with your approval" },
+  { href: "#food-delivery", name: "Food Delivery API", what: "Orders, menus and roles over REST" },
 ];
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex flex-col justify-center px-6 sm:px-8 pt-24 pb-16 grid-texture overflow-hidden"
+      className="grid lg:min-h-[min(calc(100svh-4rem),54rem)] lg:grid-cols-[minmax(0,1fr)_40vw]"
     >
-      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
-        {/* left: identity */}
+      <div className="flex flex-col justify-between gap-14 px-5 py-12 sm:px-8 lg:py-16 lg:pr-14 lg:pl-[max(2rem,calc((100vw-72rem)/2))]">
         <div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="relative inline-block mb-7"
-          >
-            <div className="relative w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] rounded-lg overflow-hidden border border-border bg-surface-2">
-              <Image
-                src="/images/anjil__.jpeg"
-                alt="Anjil Timsina"
-                fill
-                sizes="120px"
-                className="object-cover grayscale-[15%] contrast-[1.05]"
-                priority
-              />
-            </div>
-            {/* corner brackets — CV detection frame motif */}
-            <span className="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-teal rounded-tl-[3px]" />
-            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-teal rounded-tr-[3px]" />
-            <span className="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-teal rounded-bl-[3px]" />
-            <span className="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-teal rounded-br-[3px]" />
-            <motion.span
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] bg-base border border-teal-dim text-teal px-2 py-0.5 rounded-full"
-            >
-              person · 0.99
-            </motion.span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="font-mono text-[13px] text-teal mb-5 flex items-center gap-2"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
-            available for opportunities
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="font-display font-semibold text-[clamp(2.3rem,5.5vw,3.85rem)] leading-[1.05] tracking-tight text-ink"
-          >
-            Anjil Timsina
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12 }}
-            className="mt-4 font-mono text-[14px] sm:text-[15px] text-amber"
-          >
-            AI/ML Builder · Backend Developer · Undergraduate Computer Engineer
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
-            className="mt-6 text-[16px] sm:text-[17px] leading-relaxed text-ink-muted max-w-xl"
-          >
-            I build AI-powered backend systems using LLMs, machine learning, and
-            computer vision — turning models into production-ready applications
-            for healthcare, identity verification, and real-world automation.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.26 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
+          <h1 className="text-[clamp(2.9rem,6.2vw,5.75rem)] leading-[0.94] font-[680] tracking-[-0.03em] [font-stretch:82%]">
+            Anjil Timsina builds AI products and the backends behind them.
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-xl leading-normal text-muted">
+            I study computer engineering at Pulchowk Campus in Kathmandu. Most of my
+            work is in Python: LLM agents, FastAPI services and PostgreSQL.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a
-              href="#projects"
-              className="inline-flex items-center gap-2 font-mono text-[13px] bg-teal text-base font-medium px-5 py-2.5 rounded-full hover:brightness-110 transition"
+              href="mailto:anjiltimsina1234@gmail.com"
+              className="bg-window px-6 py-3 font-semibold text-paper hover:bg-window-dark"
             >
-              view projects
+              Email me
+            </a>
+            <a href="https://github.com/anjiltimsina" className="link">
+              GitHub
             </a>
             <a
-              href="#contact"
-              className="inline-flex items-center gap-2 font-mono text-[13px] border border-border text-ink px-5 py-2.5 rounded-full hover:border-teal-dim hover:text-teal transition"
+              href="https://www.linkedin.com/in/anjil-timsina-a45838297/"
+              className="link"
             >
-              contact me
+              LinkedIn
             </a>
-            <div className="flex items-center gap-3 ml-1 text-ink-faint">
-              <a href="https://github.com/anjiltimsina" target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-teal transition-colors">
-                <Github size={18} />
-              </a>
-              <a href="https://www.linkedin.com/in/anjil-timsina-a45838297/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-teal transition-colors">
-                <Linkedin size={18} />
-              </a>
-              <a href="mailto:anjiltimsina1234@gmail.com" aria-label="Email" className="hover:text-teal transition-colors">
-                <Mail size={18} />
-              </a>
-            </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* right: signature API trace */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative"
-        >
-          <div className="rounded-xl border border-border bg-surface/80 backdrop-blur-sm shadow-[0_0_0_1px_rgba(79,209,197,0.04),0_20px_60px_-20px_rgba(0,0,0,0.6)] overflow-hidden">
-            <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border bg-surface-2/60">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4a5568]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4a5568]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4a5568]" />
-              <span className="ml-3 font-mono text-[11px] text-ink-faint">pipeline_trace.log</span>
-            </div>
-            <div className="p-5 font-mono text-[12.5px] sm:text-[13px] leading-[1.85]">
-              {traceLines.map((line, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.6 + i * 0.28 }}
-                  className={
-                    line.t === "req"
-                      ? "text-teal"
-                      : line.t === "status"
-                      ? "text-amber mt-1"
-                      : line.t === "res"
-                      ? "text-ink mt-1"
-                      : "text-ink-muted"
-                  }
-                >
-                  {line.text}
-                </motion.div>
-              ))}
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 + traceLines.length * 0.28 }}
-                className="inline-block w-2 h-3.5 bg-teal/80 align-middle animate-pulse ml-0.5"
-              />
-            </div>
-          </div>
-          <div className="absolute -z-10 -inset-6 bg-teal/5 blur-3xl rounded-full" />
-        </motion.div>
+        <ul className="border-t border-ink">
+          {work.map((w) => (
+            <li key={w.href} className="border-b border-line">
+              <a
+                href={w.href}
+                className="group grid gap-x-6 py-3 sm:grid-cols-[11rem_1fr] sm:items-baseline"
+              >
+                <span className="font-semibold group-hover:text-window group-hover:underline group-hover:underline-offset-4">
+                  {w.name}
+                </span>
+                <span className="text-muted">{w.what}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        className="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-ink-faint hover:text-teal transition-colors"
-        aria-label="Scroll to about section"
-      >
-        <span className="font-mono text-[11px]">scroll</span>
-        <ArrowDown size={14} className="animate-bounce" />
-      </motion.a>
+      <div className="relative order-first h-[44svh] max-h-[32rem] lg:order-none lg:h-auto lg:max-h-none">
+        <Image
+          src="/images/anjil__.jpeg"
+          alt="Anjil standing in a garden in front of a house with a red roof and prayer flags"
+          fill
+          preload
+          sizes="(min-width: 1024px) 60vw, 110vw"
+          className="object-cover object-[46%_22%] lg:object-[46%_30%]"
+        />
+      </div>
     </section>
   );
 }

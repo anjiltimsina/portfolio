@@ -1,173 +1,145 @@
-"use client";
+import AgentRun from "./AgentRun";
 
-import { motion } from "framer-motion";
-import { ExternalLink, Github, Smartphone } from "lucide-react";
-import SectionHeading from "./SectionHeading";
+type Link = { label: string; href: string };
 
-const projects = [
-  {
-    method: "GET",
-    path: "/projects/jachao",
-    name: "Jachao — AI Healthcare Platform",
-    description:
-      "An AI-powered healthcare platform for Nepali users, providing symptom assessment, AI-assisted health guidance, lab report analysis, menstrual wellness support, first aid assistance, and personalized health recommendations.",
-    
-    stack: [
-      "FastAPI",
-      "Gemini LLM",
-      "Prompt Engineering",
-      "OCR",
-      "PostgreSQL",
-      "REST APIs",
-      "AI Workflow Orchestration",
-    ],
-    status: "Production-focused MVP · multiple AI health modules live",
-    links: [
-      {
-        label: "Website",
-        href: "https://www.jachaoo.com/",
-        icon: ExternalLink,
-      },
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.jachao.app&hl=en",
-        icon: Smartphone,
-      },
-    ],
-  },
-  {
-    method: "POST",
-    path: "/projects/kyc-intelligence",
-    name: "AI KYC Verification System",
-    description:
-      "An AI-powered document verification backend that automates identity verification by extracting, validating, and structuring information from Nepali citizenship cards, PAN cards, driving licenses, and live selfie verification.",
-    stack: [
-      "FastAPI",
-      "EasyOCR",
-      "Computer Vision",
-      "Document Layout Analysis",
-      "Face Verification",
-      "PostgreSQL",
-      "Confidence Scoring",
-    ],
-    status: "Production-ready backend · automated parsing & identity workflows",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/anjiltimsina/kyc-intelligence-platform",
-        icon: Github,
-      },
-    ],
-  },
-  {
-    method: "GET",
-    path: "/projects/food-delivery-api",
-    name: "Food Delivery API",
-    description:
-      "A scalable backend REST API for a food delivery platform, supporting user authentication, restaurant management, menu management, order processing, and role-based access control.",
-    stack: [
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "JWT Auth",
-      "Docker",
-      "REST APIs",
-      "RBAC",
-    ],
-    status: "Modular backend · secure auth & clean API architecture",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/anjiltimsina/food-delivery-api",
-        icon: Github,
-      },
-      { label: "Live API Docs",
-        href: "https://food-delivery-api-y0jq.onrender.com/docs",
-        icon: ExternalLink },
-    ],
-  },
+const jachaoModules = [
+  ["Symptom assessment", "Describe what you feel and get possible causes and next steps."],
+  ["Lab reports", "Photograph or upload a report. OCR reads it, the model explains it."],
+  ["First aid", "Chat guidance for the minutes before help arrives."],
+  ["Menstrual wellness", "Cycle tracking with advice for each phase."],
 ];
+
+function Links({ items }: { items: Link[] }) {
+  return (
+    <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+      {items.map((l) => (
+        <li key={l.href}>
+          <a href={l.href} className="link">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BuiltWith({ children }: { children: string }) {
+  return (
+    <p className="mt-6 text-muted">
+      <span className="font-semibold text-ink">Built with</span> {children}
+    </p>
+  );
+}
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="px-6 sm:px-8 py-24 sm:py-32 border-t border-border"
-    >
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow="projects" title="Systems I've shipped" />
-
-        <div className="mt-12 space-y-6">
-          {projects.map((p, i) => (
-            <motion.article
-              key={p.path}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
-              className="group rounded-xl border border-border bg-surface/60 hover:border-teal-dim/70 transition-colors overflow-hidden"
-            >
-              <div className="flex items-center gap-3 px-5 sm:px-6 py-3.5 border-b border-border bg-surface-2/50 font-mono text-[12px] sm:text-[13px]">
-                <span
-                  className={`px-2 py-0.5 rounded font-medium ${
-                    p.method === "GET"
-                      ? "text-teal bg-teal-dim/30"
-                      : "text-amber bg-amber-dim/30"
-                  }`}
-                >
-                  {p.method}
-                </span>
-
-                <span className="text-ink-muted truncate">{p.path}</span>
-              </div>
-
-              <div className="p-5 sm:p-6">
-                <h3 className="font-display font-semibold text-[19px] sm:text-[21px] text-ink">
-                  {p.name}
-                </h3>
-
-                <p className="mt-3 text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-muted max-w-3xl">
-                  {p.description}
-                </p>
-
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="text-[12px] font-mono px-2.5 py-1 rounded-md border border-border/80 text-ink-muted"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-border/70">
-                  <p className="font-mono text-[12.5px] text-ink-faint flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal" />
-                    {p.status}
-                  </p>
-
-                  <div className="flex items-center gap-4">
-                    {p.links.map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[13px] text-ink hover:text-teal transition-colors"
-                      >
-                        <l.icon size={14} />
-                        {l.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+    <section id="projects" aria-label="Projects">
+      <article id="jachao" className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="title">Jachao</h2>
+          <p className="mt-5 max-w-[34rem] text-xl leading-normal">
+            An AI health platform for people in Nepal. It is live on the web and on
+            Google Play, with several health modules running today.
+          </p>
+          <BuiltWith>
+            FastAPI, Gemini, prompt engineering, OCR, PostgreSQL and AI workflow
+            orchestration.
+          </BuiltWith>
+          <Links
+            items={[
+              { label: "Visit jachaoo.com", href: "https://www.jachaoo.com/" },
+              {
+                label: "Get it on Google Play",
+                href: "https://play.google.com/store/apps/details?id=com.jachao.app&hl=en",
+              },
+            ]}
+          />
         </div>
-      </div>
+
+        <dl className="self-end border-t border-ink">
+          {jachaoModules.map(([name, text]) => (
+            <div
+              key={name}
+              className="grid gap-x-6 border-b border-line py-4 sm:grid-cols-[11rem_1fr]"
+            >
+              <dt className="font-semibold">{name}</dt>
+              <dd className="text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+
+      <article id="blog-agent" className="bg-mist py-20 sm:py-28">
+        <div className="wrap">
+          <div className="grid gap-x-20 gap-y-6 lg:grid-cols-2">
+            <div>
+              <h2 className="title">Blog Agent</h2>
+              <p className="mt-5 max-w-[34rem] text-xl leading-normal">
+                Give it a topic. It plans, researches every section in parallel, writes
+                a cited draft and posts it to your own dev.to or WordPress. It never
+                gets past a decision without you.
+              </p>
+            </div>
+            <div className="lg:pt-3">
+              <p className="max-w-[34rem] text-muted">
+                The agent is a LangGraph state graph. Each step is saved to Postgres, so
+                a run survives a server restart and picks up where it stopped. Users
+                bring their own Claude, Gemini, OpenAI or Cerebras key, stored encrypted.
+              </p>
+              <BuiltWith>
+                LangGraph, LangChain, FastAPI, PostgreSQL, Tavily, React, TypeScript and
+                Docker.
+              </BuiltWith>
+              <Links
+                items={[
+                  {
+                    label: "Open the app",
+                    href: "https://blog-generating-and-publishing-agent-1.onrender.com",
+                  },
+                  {
+                    label: "Read the code",
+                    href: "https://github.com/anjiltimsina/Blog_Generating_and_Publishing_Agent",
+                  },
+                  {
+                    label: "API docs",
+                    href: "https://blog-generating-and-publishing-agent.onrender.com/docs",
+                  },
+                ]}
+              />
+            </div>
+          </div>
+
+          <AgentRun />
+        </div>
+      </article>
+
+      <article
+        id="food-delivery"
+        className="wrap grid gap-x-20 gap-y-6 py-20 sm:py-28 lg:grid-cols-2"
+      >
+        <h2 className="title">Food Delivery API</h2>
+        <div>
+          <p className="max-w-[34rem] text-xl leading-normal">
+            A REST backend for a food delivery platform: accounts, restaurants, menus and
+            orders, with access decided by each user&rsquo;s role.
+          </p>
+          <BuiltWith>
+            FastAPI, PostgreSQL, SQLAlchemy, JWT authentication and Docker.
+          </BuiltWith>
+          <Links
+            items={[
+              {
+                label: "Try the live API docs",
+                href: "https://food-delivery-api-y0jq.onrender.com/docs",
+              },
+              {
+                label: "Read the code",
+                href: "https://github.com/anjiltimsina/food-delivery-api",
+              },
+            ]}
+          />
+        </div>
+      </article>
     </section>
   );
 }

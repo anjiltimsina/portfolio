@@ -1,25 +1,27 @@
-import type { Metadata } from "next";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/anek-latin/wdth.css";
 import "./globals.css";
 
+const title = "Anjil Timsina, AI and backend developer";
+const description =
+  "Computer engineering student in Kathmandu building AI products and the backends behind them with Python, FastAPI, LangGraph and PostgreSQL.";
+
 export const metadata: Metadata = {
-  title: "Anjil Timsina — AI/ML Builder & Backend Developer",
-  description:
-    "I build AI-powered backend systems using LLMs, machine learning, computer vision, and FastAPI — transforming AI models into production-ready applications for healthcare, automation, and real-world problem solving.",
-  metadataBase: new URL("https://anjiltimsina.dev"),
+  metadataBase: new URL("https://portfolio-one-omega-o55ga920tr.vercel.app"),
+  title,
+  description,
   openGraph: {
-    title: "Anjil Timsina — AI/ML Builder & Backend Developer",
-    description:
-      "AI-powered backend systems using LLMs, machine learning, computer vision, and FastAPI.",
+    title,
+    description,
     type: "website",
+    url: "/",
+    images: ["/images/anjil__.jpeg"],
   },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -28,10 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-base text-ink font-body">
-        {children}
-      </body>
+    <html lang="en" data-scroll-behavior="smooth" className="antialiased">
+      <body>{children}</body>
     </html>
   );
 }

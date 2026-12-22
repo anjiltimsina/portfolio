@@ -1,78 +1,47 @@
-"use client";
-
-import { motion } from "framer-motion";
-import SectionHeading from "./SectionHeading";
-
 const groups = [
   {
     name: "Languages",
-    items: ["Python", "SQL", "JavaScript", "HTML/CSS"],
+    items: "Python, SQL, JavaScript, HTML and CSS",
+    proof: "Python runs all three projects",
+  },
+  {
+    name: "LLM tooling",
+    items: "LangGraph, LangChain, vector databases, retrieval pipelines, fine-tuning",
+    proof: "LangGraph runs Blog Agent",
+  },
+  {
+    name: "AI and ML",
+    items: "LLMs, RAG, embeddings, prompt engineering, NLP, machine learning, deep learning",
+    proof: "LLMs in Jachao and Blog Agent",
   },
   {
     name: "Backend",
-    items: ["FastAPI", "REST APIs", "Authentication", "PostgreSQL", "SQLAlchemy", "Docker", "Redis"],
+    items: "FastAPI, REST APIs, PostgreSQL, SQLAlchemy, Redis, authentication",
+    proof: "FastAPI and PostgreSQL in all three",
   },
   {
-    name: "AI / ML / DL",
-    items: ["Machine Learning", "Deep Learning", "NLP", "LLMs", "RAG", "Embeddings", "Prompt Engineering"],
-    highlight: true,
-  },
-  {
-    name: "LLM Tooling",
-    items: ["LangChain", "Vector Databases", "Fine-tuning", "Retrieval Pipelines"],
-    highlight: true,
-  },
-  {
-    name: "MLOps / Infra",
-    items: ["Git / GitHub", "Linux", "Vercel", "Render", "Docker Compose", "API Integration"],
-  },
-  {
-    name: "Other",
-    items: ["Problem Solving", "Product Building", "Technical Research"],
+    name: "Infrastructure",
+    items: "Docker, Docker Compose, Linux, Git and GitHub, Render, Vercel",
+    proof: "Docker in Blog Agent and Food Delivery API",
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="px-6 sm:px-8 py-24 sm:py-32 border-t border-border bg-surface/30">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow="skills" title="The stack behind the systems" />
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-          {groups.map((g, i) => (
-            <motion.div
-              key={g.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-              className={`rounded-xl border p-5 ${
-                g.highlight
-                  ? "border-teal-dim bg-teal-dim/[0.07]"
-                  : "border-border bg-surface/60"
-              }`}
-            >
-              <h3
-                className={`font-mono text-[12px] uppercase tracking-wide mb-4 ${
-                  g.highlight ? "text-teal" : "text-ink-faint"
-                }`}
-              >
-                {g.name}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {g.items.map((item) => (
-                  <span
-                    key={item}
-                    className="text-[13px] px-2.5 py-1 rounded-md border border-border/80 text-ink-muted bg-base/40"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section id="stack" className="wrap pb-20 sm:pb-28">
+      <h2 className="title">Stack</h2>
+      <dl className="mt-10 border-t border-ink">
+        {groups.map((g) => (
+          <div
+            key={g.name}
+            className="grid gap-x-8 gap-y-1 border-b border-line py-5 lg:grid-cols-[12rem_1fr_18rem] lg:items-baseline"
+          >
+            <dt className="font-semibold">{g.name}</dt>
+            <dd className="text-2xl leading-snug">{g.items}</dd>
+            <dd className="text-muted">{g.proof}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

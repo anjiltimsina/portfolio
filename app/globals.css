@@ -1,84 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --base: #0a0f14;
-  --surface: #10161f;
-  --surface-2: #151d29;
-  --border: #202a38;
-  --ink: #e9edf3;
-  --ink-muted: #8b95a7;
-  --ink-faint: #566072;
-  --teal: #4fd1c5;
-  --teal-dim: #2f5f5a;
-  --amber: #f2a65a;
-  --amber-dim: #6b4d2c;
-}
+/* Colours are taken from the hero photo: window-frame blue, roof red, white wall. */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #edf4f6;
+  --color-line: #cfdce0;
+  --color-ink: #0f2a33;
+  --color-muted: #48616b;
+  --color-window: #1a6884;
+  --color-window-dark: #0f4a60;
+  --color-roof: #c2382b;
 
-@theme inline {
-  --color-base: var(--base);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-teal: var(--teal);
-  --color-teal-dim: var(--teal-dim);
-  --color-amber: var(--amber);
-  --color-amber-dim: var(--amber-dim);
-  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
-  --font-body: "Inter", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-
-* {
-  scrollbar-color: var(--border) transparent;
-}
-
-body {
-  background: var(--base);
-  color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 209, 197, 0.08), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(242, 166, 90, 0.05), transparent);
-}
-
-::selection {
-  background: var(--teal-dim);
-  color: var(--ink);
-}
-
-/* subtle grid texture used behind hero / section backdrops */
-.grid-texture {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-.font-display {
-  font-family: var(--font-display), sans-serif;
-}
-.font-mono {
-  font-family: var(--font-mono), monospace;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+  --font-sans: "Anek Latin Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-window);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 3px solid var(--color-roof);
   outline-offset: 3px;
-  border-radius: 2px;
+}
+
+@layer components {
+  /* One content width for the whole page */
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 650;
+    font-stretch: 88%;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .link {
+    font-weight: 550;
+    color: var(--color-window);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .link:hover {
+    color: var(--color-window-dark);
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (min-width: 40rem) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
